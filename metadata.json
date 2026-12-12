@@ -1,0 +1,6 @@
+{
+  "name": "Asteroid Tilt Run",
+  "description": "High-speed 3D endless space runner where you steer an interceptor through procedural asteroid fields using tilt, touch, mouse, or keyboard controls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

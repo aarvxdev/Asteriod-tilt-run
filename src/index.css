@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+:root {
+  --accent: #ee7c34;
+  --accent-hover: #f79554;
+  --accent-soft: #f4ae74;
+  --accent-bright: #ffd78c;
+  --accent-ink: #090d16;
+  --accent-rgb: 238, 124, 52;
+  --accent-bright-rgb: 255, 215, 140;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #050811;
+    color: #f4ede2;
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none;
+  }
+}
+
+.font-display {
+  font-family: "DIN Condensed", "Bahnschrift", "Arial Narrow", "Trebuchet MS", ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: 0.04em;
+}
+
+.font-hud-num {
+  font-variant-numeric: tabular-nums;
+  text-shadow:
+    0 2px 10px rgba(4, 7, 16, 0.92),
+    0 0 2px rgba(4, 7, 16, 0.98);
+}
+
+.hud-chamfer-tl {
+  clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+}
+
+.hud-chamfer-bl {
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 100%, 0 100%);
+}
+
+.hud-chamfer-br {
+  clip-path: polygon(14px 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.hud-chamfer-card {
+  clip-path: polygon(
+    16px 0,
+    calc(100% - 16px) 0,
+    100% 16px,
+    100% calc(100% - 16px),
+    calc(100% - 16px) 100%,
+    16px 100%,
+    0 calc(100% - 16px),
+    0 16px
+  );
+}
+
+.hud-chamfer-btn {
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+}
+
+.touch-playfield {
+  touch-action: none;
+}
+
+.ui-btn-smooth {
+  transition:
+    transform 180ms var(--ease-out-expo),
+    background-color 220ms var(--ease-out-expo),
+    border-color 220ms var(--ease-out-expo),
+    color 200ms var(--ease-out-expo),
+    box-shadow 220ms var(--ease-out-expo),
+    opacity 180ms ease-out;
+  will-change: transform;
+}
+
+.ui-btn-smooth:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.ui-btn-smooth:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.ui-accent-svg {
+  transition:
+    fill 260ms var(--ease-out-expo),
+    stroke 260ms var(--ease-out-expo);
+}
+
+.ui-meter-smooth {
+  transition:
+    transform 90ms linear,
+    background-color 220ms var(--ease-out-expo);
+  will-change: transform;
+}
+
+@keyframes uiFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes uiModalIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.968);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes uiPopIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes uiToastIn {
+  from {
+    opacity: 0;
+    transform: translate3d(-50%, 8px, 0) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0) scale(1);
+  }
+}
+
+.ui-enter {
+  animation: uiFadeUp 340ms var(--ease-out-expo) both;
+}
+
+.ui-modal-enter {
+  animation: uiModalIn 240ms var(--ease-out-expo) both;
+}
+
+.ui-pop-enter {
+  animation: uiPopIn 180ms var(--ease-out-expo) both;
+}
+
+.ui-toast-enter {
+  animation: uiToastIn 200ms var(--ease-out-expo) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-enter,
+  .ui-modal-enter,
+  .ui-pop-enter,
+  .ui-toast-enter {
+    animation: none;
+  }
+  .ui-btn-smooth,
+  .ui-accent-svg,
+  .ui-meter-smooth {
+    transition: none;
+  }
+}
